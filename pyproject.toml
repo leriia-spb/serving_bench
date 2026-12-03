@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "serving-bench"
+version = "0.1.0"
+description = "Стенд для замеров динамического батчинга в инференсе: ONNX Runtime, нагрузка, p99, GPU-секунды"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "typer>=0.12",
+    "matplotlib>=3.8",
+    "pandas>=2.1",
+    "nvidia-ml-py>=12",
+    "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+cuda = ["onnxruntime-gpu[cuda,cudnn]>=1.20"]
+cpu = ["onnxruntime>=1.20"]
+export = ["torch>=2.2", "transformers>=4.40", "onnx>=1.16"]
+dev = ["pytest>=7,<9", "onnx>=1.16"]
+
+[project.scripts]
+sb = "serving_bench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["serving_bench*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

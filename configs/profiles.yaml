@@ -1,0 +1,13 @@
+# всплески и суточный профиль на четырёх конфигурациях; нужен --raw, из него рисуется график по времени
+model: bert-base-128
+provider: cuda
+seq_len: 128
+profile: [burst, daily]
+duration_s: 45
+warmup_s: 3
+burst_every_s: 10
+burst_s: 0.5
+burst_mult: 8
+max_batch: [2, 8]
+window_ms: [0, 20]
+rps: [40, 70]
